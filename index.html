@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refleksi Pembelajaran - SD Al Baitul Amien 03 Jember</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- SheetJS (XLSX) untuk Export ke Excel -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 50%, #ffedd5 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(253, 230, 138, 0.8);
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #fef3c7; }
+        ::-webkit-scrollbar-thumb { background: #f59e0b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #d97706; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased pb-12">
+
+    <!-- Top Navigation Bar -->
+    <nav class="sticky top-0 z-40 glass-card shadow-sm border-b border-amber-200/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchView('form')">
+                <img src="https://i.ibb.co.com/p6kXGkTP/LOGO.png" alt="Logo SD Al Baitul Amien 03" class="w-16 h-16 rounded-full object-cover scale-105 bg-white shadow-sm border border-amber-200" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="hidden w-16 h-16 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 text-white items-center justify-center shadow-sm">
+                    <i class="fa-solid fa-graduation-cap text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xs sm:text-sm font-bold text-slate-900 leading-tight">SD AL BAITUL AMIEN 03</h1>
+                    <p class="text-[10px] sm:text-[11px] font-medium text-amber-600 tracking-wide">FULL DAY SCHOOL • JEMBER</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-2">
+                <button id="btnNavForm" onclick="switchView('form')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-amber-100 text-amber-800 transition flex items-center gap-2">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    <span class="hidden sm:inline">Isi Form</span>
+                </button>
+                <button id="btnNavAdmin" onclick="openAdminLoginOrDashboard()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-amber-50 transition flex items-center gap-2">
+                    <i class="fa-solid fa-lock text-xs"></i>
+                    <span>Admin</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div id="toastContent" class="px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-semibold text-white bg-orange-600">
+            <i id="toastIcon" class="fa-solid fa-circle-check text-lg"></i>
+            <span id="toastMessage">Pesan notifikasi</span>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 mt-8">
+
+        <!-- ==================== VIEW 1: FORM REFLEKSI ==================== -->
+        <section id="viewForm" class="fade-in">
+            <!-- Header Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-amber-500 via-orange-500 to-orange-600 text-white p-6 sm:p-10 shadow-xl mb-8">
+                <!-- Decorative circles -->
+                <div class="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-yellow-300/25 blur-2xl"></div>
+                <div class="absolute -bottom-16 -left-16 w-56 h-56 rounded-full bg-amber-700/20 blur-2xl"></div>
+                
+                <div class="relative z-10 text-center sm:text-left">
+                    <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                        REFLEKSI PEMBELAJARAN
+                    </h2>
+                    <h3 class="text-lg sm:text-xl font-bold text-amber-100 mt-1">
+                        SEMESTER GANJIL
+                    </h3>
+                    <p class="text-sm sm:text-base font-medium text-orange-50 mt-2">
+                        SD AL BAITUL AMIEN 03 (FULL DAY SCHOOL) JEMBER
+                    </p>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-semibold tracking-wider uppercase mt-3 text-white border border-white/25">
+                        <i class="fa-solid fa-star text-yellow-200"></i> Tahun Ajaran 2026/2027
+                    </div>
+                </div>
+            </div>
+
+            <!-- Petunjuk Pengisian Card -->
+            <div class="glass-card rounded-2xl p-5 sm:p-6 shadow-sm border-l-4 border-amber-500 mb-8 flex gap-4 items-start">
+                <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-heart text-lg"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-800 text-sm uppercase tracking-wider mb-1">Petunjuk Pengisian</h4>
+                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                        Ayah dan Bunda yang kami hormati, refleksi pembelajaran ini bukan penilaian bagi Ananda maupun orang tua, melainkan ruang berbagi cerita agar rumah dan sekolah semakin sejalan mendampingi tumbuh kembang Ananda. <span class="font-semibold text-amber-700">Mohon diisi dengan sebenar-benarnya.</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Form Card -->
+            <form id="refleksiForm" onsubmit="handleFormSubmit(event)" class="glass-card rounded-3xl p-6 sm:p-10 shadow-xl space-y-7">
+                
+                <!-- Identitas Ananda -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pb-6 border-b border-amber-100">
+                    <div class="sm:col-span-2">
+                        <label for="namaAnanda" class="block text-sm font-bold text-slate-700 mb-2">
+                            <i class="fa-solid fa-child text-amber-600 mr-1.5"></i> Nama Ananda <span class="text-rose-500">*</span>
+                        </label>
+                        <input type="text" id="namaAnanda" required placeholder="Masukkan nama lengkap Ananda"
+                            class="w-full px-4 py-3.5 rounded-xl border border-amber-200 bg-white/80 focus:bg-white focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15 outline-none transition text-slate-800 font-medium">
+                    </div>
+
+                    <div>
+                        <label for="kelasAnanda" class="block text-sm font-bold text-slate-700 mb-2">
+                            <i class="fa-solid fa-school text-amber-600 mr-1.5"></i> Kelas <span class="text-rose-500">*</span>
+                        </label>
+                        <select id="kelasAnanda" required
+                            class="w-full px-4 py-3.5 rounded-xl border border-amber-200 bg-white/80 focus:bg-white focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15 outline-none transition text-slate-800 font-semibold cursor-pointer">
+                            <option value="" disabled selected>Pilih Kelas</option>
+                            <option value="1A">1A</option>
+                            <option value="1B">1B</option>
+                            <option value="1C">1C</option>
+                            <option value="ICP">ICP</option>
+                            <option value="2A">2A</option>
+                            <option value="2B">2B</option>
+                            <option value="2C">2C</option>
+                            <option value="2D">2D</option>
+                            <option value="3A">3A</option>
+                            <option value="3B">3B</option>
+                            <option value="3C">3C</option>
+                            <option value="3D">3D</option>
+                            <option value="4A">4A</option>
+                            <option value="4B">4B</option>
+                            <option value="4C">4C</option>
+                            <option value="5A">5A</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Pertanyaan 1 -->
+                <div>
+                    <label for="q1" class="block text-sm sm:text-base font-bold text-slate-800 mb-2 leading-snug">
+                        Apa perkembangan yang terlihat pada Ananda di semester ini, dari segi pembiasaan ibadah dan pembentukan karakter? <span class="text-rose-500">*</span>
+                    </label>
+                    <textarea id="q1" rows="4" required placeholder="Ceritakan kebiasaan baik atau perkembangan ibadah dan karakter Ananda di rumah..."
+                        class="w-full px-4 py-3.5 rounded-xl border border-amber-200 bg-white/80 focus:bg-white focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15 outline-none transition text-slate-700 resize-y"></textarea>
+                </div>
+
+                <!-- Pertanyaan 2 -->
+                <div>
+                    <label for="q2" class="block text-sm sm:text-base font-bold text-slate-800 mb-2 leading-snug">
+                        Materi atau kegiatan belajar apa yang paling membuat anak bersemangat saat bercerita di rumah? <span class="text-rose-500">*</span>
+                    </label>
+                    <textarea id="q2" rows="4" required placeholder="Contoh: Kegiatan proyek, pelajaran tertentu, olahraga, hafalan, atau cerita bersama teman..."
+                        class="w-full px-4 py-3.5 rounded-xl border border-amber-200 bg-white/80 focus:bg-white focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15 outline-none transition text-slate-700 resize-y"></textarea>
+                </div>
+
+                <!-- Pertanyaan 3 -->
+                <div>
+                    <label for="q3" class="block text-sm sm:text-base font-bold text-slate-800 mb-2 leading-snug">
+                        Apa tantangan terbesar yang dihadapi ananda dan orang tua pada semester ini? <span class="text-rose-500">*</span>
+                    </label>
+                    <textarea id="q3" rows="4" required placeholder="Bagikan kendala atau tantangan yang dirasakan agar kita bisa mencari solusi bersama..."
+                        class="w-full px-4 py-3.5 rounded-xl border border-amber-200 bg-white/80 focus:bg-white focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15 outline-none transition text-slate-700 resize-y"></textarea>
+                </div>
+
+                <!-- Pertanyaan 4 -->
+                <div>
+                    <label for="q4" class="block text-sm sm:text-base font-bold text-slate-800 mb-2 leading-snug">
+                        Buatlah target yang luar biasa dan komitmen perubahan bersama Ananda untuk semester berikutnya! <span class="text-rose-500">*</span>
+                    </label>
+                    <textarea id="q4" rows="4" required placeholder="Tuliskan harapan, target hebat, serta langkah komitmen bersama antara Ayah/Bunda dan Ananda..."
+                        class="w-full px-4 py-3.5 rounded-xl border border-amber-200 bg-white/80 focus:bg-white focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15 outline-none transition text-slate-700 resize-y"></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-4">
+                    <button type="submit" id="btnSubmit"
+                        class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold text-base shadow-lg shadow-orange-500/25 hover:shadow-xl transform active:scale-[0.99] transition flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span id="btnSubmitText">Kirim Refleksi Pembelajaran</span>
+                    </button>
+                    <p id="syncHint" class="text-center text-xs text-slate-500 mt-3 flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-cloud-arrow-up text-amber-600"></i>
+                        <span id="syncHintText">Data tersimpan aman & siap disinkronkan ke Google Sheet</span>
+                    </p>
+                </div>
+            </form>
+        </section>
+
+        <!-- ==================== VIEW 2: SUCCESS STATE ==================== -->
+        <section id="viewSuccess" class="hidden fade-in">
+            <div class="glass-card rounded-3xl p-8 sm:p-14 text-center shadow-xl max-w-2xl mx-auto mt-10">
+                <div class="w-20 h-20 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-6 shadow-inner">
+                    <i class="fa-solid fa-check text-4xl"></i>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mb-3">Terima Kasih, Ayah & Bunda!</h2>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-8">
+                    Refleksi pembelajaran untuk <strong id="successStudentName" class="text-amber-700">Ananda</strong> telah berhasil kami terima. Semoga sinergi indah antara rumah dan sekolah senantiasa membawa keberkahan bagi tumbuh kembang Ananda.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <button onclick="resetAndShowForm()" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-orange-600 text-white font-semibold transition shadow-md">
+                        <i class="fa-solid fa-plus mr-2"></i> Isi Refleksi Lainnya
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 3: ADMIN LOGIN ==================== -->
+        <section id="viewAdminLogin" class="hidden fade-in">
+            <div class="glass-card rounded-3xl p-8 shadow-xl max-w-md mx-auto mt-12">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-4">
+                        <i class="fa-solid fa-user-shield text-2xl"></i>
+                    </div>
+                    <h2 class="text-xl font-extrabold text-slate-800">Login Admin</h2>
+                    <p class="text-sm text-slate-500 mt-1">Masukkan kata sandi untuk mengakses data & pengaturan Google Sheet.</p>
+                </div>
+                <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1.5">Password Admin</label>
+                        <div class="relative">
+                            <input type="password" id="adminPasswordInput" required placeholder="Masukkan password..."
+                                class="w-full px-4 py-3 rounded-xl border border-amber-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15 outline-none transition">
+                            <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3.5 top-3.5 text-slate-400 hover:text-slate-600">
+                                <i id="eyeIcon" class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                        <p id="loginError" class="text-xs text-rose-500 font-semibold mt-2 hidden">Password salah! Silakan coba lagi.</p>
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-orange-600 text-white font-bold shadow-md transition">
+                        Masuk Dashboard
+                    </button>
+                    <button type="button" onclick="switchView('form')" class="w-full py-2.5 rounded-xl text-sm font-semibold text-slate-500 hover:bg-amber-50 transition">
+                        Kembali ke Form
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 4: ADMIN DASHBOARD ==================== -->
+        <section id="viewAdminDashboard" class="hidden fade-in space-y-6">
+            <!-- Header Dashboard -->
+            <div class="glass-card rounded-3xl p-6 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-chart-pie text-amber-600"></i> Panel Admin
+                    </h2>
+                    <p class="text-sm text-slate-500">Kelola data refleksi & integrasi Google Spreadsheet</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="exportToExcel()" class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold transition flex items-center gap-2">
+                        <i class="fa-solid fa-file-excel"></i> Export Excel
+                    </button>
+                    <button onclick="logoutAdmin()" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-sm font-semibold transition flex items-center gap-2">
+                        <i class="fa-solid fa-right-from-bracket"></i> Keluar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4">
+                <div class="glass-card rounded-2xl p-4 text-center shadow-sm">
+                    <p class="text-xs font-bold text-slate-500 uppercase">Total Masuk</p>
+                    <p id="statTotal" class="text-2xl font-extrabold text-orange-600 mt-1">0</p>
+                </div>
+                <div class="glass-card rounded-2xl p-4 text-center shadow-sm">
+                    <p class="text-xs font-bold text-slate-500 uppercase">Kelas 1A</p>
+                    <p id="stat1A" class="text-2xl font-extrabold text-slate-700 mt-1">0</p>
+                </div>
+                <div class="glass-card rounded-2xl p-4 text-center shadow-sm">
+                    <p class="text-xs font-bold text-slate-500 uppercase">Kelas 1B</p>
+                    <p id="stat1B" class="text-2xl font-extrabold text-slate-700 mt-1">0</p>
+                </div>
+                <div class="glass-card rounded-2xl p-4 text-center shadow-sm">
+                    <p class="text-xs font-bold text-slate-500 uppercase">Kelas 1C</p>
+                    <p id="stat1C" class="text-2xl font-extrabold text-slate-700 mt-1">0</p>
+                </div>
+                <div class="glass-card rounded-2xl p-4 text-center shadow-sm col-span-2 sm:col-span-1">
+                    <p class="text-xs font-bold text-slate-500 uppercase">Kelas ICP</p>
+                    <p id="statICP" class="text-2xl font-extrabold text-amber-600 mt-1">0</p>
+                </div>
+            </div>
+
+            <!-- Google Sheet Integration Settings -->
+            <div class="glass-card rounded-3xl p-6 shadow-md border-t-4 border-amber-500">
+                <h3 class="text-lg font-bold text-slate-800 mb-2 flex items-center gap-2">
+                    <i class="fa-brands fa-google-drive text-amber-600"></i> Sinkronisasi Otomatis Google Sheet
+                </h3>
+                <p class="text-sm text-slate-600 mb-4">
+                    Masukkan URL Web App dari Google Apps Script agar setiap jawaban otomatis masuk ke Google Spreadsheet Anda.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <input type="url" id="sheetUrlInput" placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+                        class="flex-1 px-4 py-2.5 rounded-xl border border-amber-200 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm font-mono">
+                    <button onclick="saveSheetUrl()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-orange-600 text-white text-sm font-bold transition shrink-0">
+                        <i class="fa-solid fa-floppy-disk mr-1.5"></i> Simpan URL
+                    </button>
+                </div>
+            </div>
+
+            <!-- Data Table Card -->
+            <div class="glass-card rounded-3xl p-6 shadow-md">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <h3 class="text-lg font-bold text-slate-800">Daftar Respon Tersimpan (Lokal)</h3>
+                    <div class="flex items-center gap-2">
+                        <select id="filterKelas" onchange="renderAdminTable()" class="px-3 py-1.5 rounded-lg border border-amber-200 text-sm font-semibold bg-white outline-none">
+                            <option value="ALL">Semua Kelas</option>
+                            <option value="1A">Kelas 1A</option>
+                            <option value="1B">Kelas 1B</option>
+                            <option value="1C">Kelas 1C</option>
+                            <option value="ICP">Kelas ICP</option>
+                            <option value="2A">Kelas 2A</option>
+                            <option value="2B">Kelas 2B</option>
+                            <option value="2C">Kelas 2C</option>
+                            <option value="2D">Kelas 2D</option>
+                            <option value="3A">Kelas 3A</option>
+                            <option value="3B">Kelas 3B</option>
+                            <option value="3C">Kelas 3C</option>
+                            <option value="3D">Kelas 3D</option>
+                            <option value="4A">Kelas 4A</option>
+                            <option value="4B">Kelas 4B</option>
+                            <option value="4C">Kelas 4C</option>
+                            <option value="5A">Kelas 5A</option>
+                        </select>
+                        <button onclick="clearLocalData()" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition" title="Hapus Data Lokal">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="overflow-x-auto rounded-2xl border border-amber-200">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-amber-50 text-amber-900 border-b border-amber-200">
+                                <th class="p-3.5 font-bold whitespace-nowrap">Waktu</th>
+                                <th class="p-3.5 font-bold whitespace-nowrap">Nama Ananda</th>
+                                <th class="p-3.5 font-bold whitespace-nowrap">Kelas</th>
+                                <th class="p-3.5 font-bold min-w-[200px]">Ibadah & Karakter</th>
+                                <th class="p-3.5 font-bold min-w-[200px]">Materi Favorit</th>
+                                <th class="p-3.5 font-bold min-w-[200px]">Tantangan</th>
+                                <th class="p-3.5 font-bold min-w-[200px]">Target & Komitmen</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminTableBody" class="divide-y divide-amber-100 bg-white">
+                            <!-- Data rendered via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="max-w-4xl mx-auto px-4 mt-12 text-center text-xs text-slate-500">
+        &copy; 2026 SD Al Baitul Amien 03 (Full Day School) Jember. Sinergi Rumah & Sekolah.
+    </footer>
+
+    <script>
+        // Konfigurasi Kunci LocalStorage & Password Admin
+        const STORAGE_DATA_KEY = 'refleksi_sba03_data_2026';
+        const STORAGE_URL_KEY = 'refleksi_sba03_sheet_url';
+        const ADMIN_PASS = 'lulu123';
+        let isAdminLoggedIn = false;
+
+        // Default URL Google Sheet (bisa diisi langsung di sini atau melalui menu Admin)
+        const DEFAULT_SHEET_URL = 'https://script.google.com/macros/s/AKfycbxgeQD4Ptmx-98cFYhjMSD-vZm6-nEu9990JDjFynGX52nf_PXp6DodrEOU0taiw_4m1Q/exec';
+
+        function getSheetUrl() {
+            return localStorage.getItem(STORAGE_URL_KEY) || DEFAULT_SHEET_URL;
+        }
+
+        function getLocalData() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_DATA_KEY)) || [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveLocalData(dataArr) {
+            localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(dataArr));
+        }
+
+        // Navigasi Tampilan
+        function switchView(view) {
+            const sections = ['viewForm', 'viewSuccess', 'viewAdminLogin', 'viewAdminDashboard'];
+            sections.forEach(id => document.getElementById(id).classList.add('hidden'));
+
+            const btnForm = document.getElementById('btnNavForm');
+            const btnAdmin = document.getElementById('btnNavAdmin');
+
+            if (view === 'form') {
+                document.getElementById('viewForm').classList.remove('hidden');
+                btnForm.className = 'px-4 py-2 rounded-xl text-sm font-semibold bg-amber-100 text-amber-800 transition flex items-center gap-2';
+                btnAdmin.className = 'px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-amber-50 transition flex items-center gap-2';
+            } else if (view === 'success') {
+                document.getElementById('viewSuccess').classList.remove('hidden');
+            } else if (view === 'login') {
+                document.getElementById('viewAdminLogin').classList.remove('hidden');
+                document.getElementById('adminPasswordInput').value = '';
+                document.getElementById('loginError').classList.add('hidden');
+                btnAdmin.className = 'px-4 py-2 rounded-xl text-sm font-semibold bg-amber-100 text-amber-800 transition flex items-center gap-2';
+                btnForm.className = 'px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-amber-50 transition flex items-center gap-2';
+            } else if (view === 'admin') {
+                document.getElementById('viewAdminDashboard').classList.remove('hidden');
+                document.getElementById('sheetUrlInput').value = getSheetUrl();
+                renderAdminTable();
+                btnAdmin.className = 'px-4 py-2 rounded-xl text-sm font-semibold bg-amber-100 text-amber-800 transition flex items-center gap-2';
+                btnForm.className = 'px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-amber-50 transition flex items-center gap-2';
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openAdminLoginOrDashboard() {
+            if (isAdminLoggedIn) {
+                switchView('admin');
+            } else {
+                switchView('login');
+            }
+        }
+
+        // Handle Toast Notification
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            const content = document.getElementById('toastContent');
+            const icon = document.getElementById('toastIcon');
+            const msg = document.getElementById('toastMessage');
+
+            msg.textContent = message;
+            if (isError) {
+                content.className = 'px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-semibold text-white bg-rose-600';
+                icon.className = 'fa-solid fa-circle-exclamation text-lg';
+            } else {
+                content.className = 'px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-semibold text-white bg-orange-600';
+                icon.className = 'fa-solid fa-circle-check text-lg';
+            }
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+
+        // Handle Submit Form
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btnSubmit');
+            const btnText = document.getElementById('btnSubmitText');
+
+            const payload = {
+                timestamp: new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }),
+                nama: document.getElementById('namaAnanda').value.trim(),
+                kelas: document.getElementById('kelasAnanda').value,
+                q1: document.getElementById('q1').value.trim(),
+                q2: document.getElementById('q2').value.trim(),
+                q3: document.getElementById('q3').value.trim(),
+                q4: document.getElementById('q4').value.trim()
+            };
+
+            // Ubah tombol ke status loading
+            btn.disabled = true;
+            btnText.textContent = 'Mengirim & Menyinkronkan...';
+            btn.classList.add('opacity-75', 'cursor-not-allowed');
+
+            // Simpan ke LocalStorage sebagai backup lokal
+            const currentData = getLocalData();
+            currentData.unshift(payload);
+            saveLocalData(currentData);
+
+            // Kirim ke Google Sheet jika URL tersedia
+            const sheetUrl = getSheetUrl();
+            if (sheetUrl) {
+                try {
+                    await fetch(sheetUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    showToast('Berhasil terkirim & disinkronkan ke Google Sheet!');
+                } catch (err) {
+                    console.error('Sync error:', err);
+                    showToast('Tersimpan lokal. Gagal sinkron ke Sheet.', true);
+                }
+            } else {
+                showToast('Refleksi berhasil disimpan!');
+            }
+
+            // Reset tombol & tampilkan halaman sukses
+            btn.disabled = false;
+            btnText.textContent = 'Kirim Refleksi Pembelajaran';
+            btn.classList.remove('opacity-75', 'cursor-not-allowed');
+            document.getElementById('successStudentName').textContent = payload.nama + ' (Kelas ' + payload.kelas + ')';
+            switchView('success');
+        }
+
+        function resetAndShowForm() {
+            document.getElementById('refleksiForm').reset();
+            switchView('form');
+        }
+
+        // Admin Login & Logout
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const input = document.getElementById('adminPasswordInput').value;
+            if (input === ADMIN_PASS) {
+                isAdminLoggedIn = true;
+                showToast('Selamat datang di Panel Admin!');
+                switchView('admin');
+            } else {
+                document.getElementById('loginError').classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            showToast('Berhasil keluar dari mode Admin.');
+            switchView('form');
+        }
+
+        function togglePasswordVisibility() {
+            const input = document.getElementById('adminPasswordInput');
+            const icon = document.getElementById('eyeIcon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fa-solid fa-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'fa-solid fa-eye';
+            }
+        }
+
+        // Simpan URL Google Sheet
+        function saveSheetUrl() {
+            const url = document.getElementById('sheetUrlInput').value.trim();
+            localStorage.setItem(STORAGE_URL_KEY, url);
+            updateSyncHint();
+            showToast(url ? 'URL Google Sheet berhasil disimpan!' : 'URL Google Sheet dikosongkan.');
+        }
+
+        function updateSyncHint() {
+            const hint = document.getElementById('syncHintText');
+            if (getSheetUrl()) {
+                hint.textContent = 'Terhubung ke Google Sheet • Sinkronisasi otomatis aktif';
+            } else {
+                hint.textContent = 'Data tersimpan lokal (Hubungkan URL Sheet di menu Admin)';
+            }
+        }
+
+        // Render Tabel & Statistik Admin
+        function renderAdminTable() {
+            const data = getLocalData();
+            const filter = document.getElementById('filterKelas').value;
+            const tbody = document.getElementById('adminTableBody');
+
+            // Hitung statistik
+            document.getElementById('statTotal').textContent = data.length;
+            document.getElementById('stat1A').textContent = data.filter(d => d.kelas === '1A').length;
+            document.getElementById('stat1B').textContent = data.filter(d => d.kelas === '1B').length;
+            document.getElementById('stat1C').textContent = data.filter(d => d.kelas === '1C').length;
+            document.getElementById('statICP').textContent = data.filter(d => d.kelas === 'ICP').length;
+
+            const filtered = filter === 'ALL' ? data : data.filter(d => d.kelas === filter);
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="p-8 text-center text-slate-400">Belum ada data refleksi yang masuk.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(row => `
+                <tr class="hover:bg-amber-50/50 transition align-top">
+                    <td class="p-3.5 text-xs text-slate-500 whitespace-nowrap">${escapeHtml(row.timestamp)}</td>
+                    <td class="p-3.5 font-bold text-slate-800 whitespace-nowrap">${escapeHtml(row.nama)}</td>
+                    <td class="p-3.5 whitespace-nowrap">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">${escapeHtml(row.kelas)}</span>
+                    </td>
+                    <td class="p-3.5 text-slate-600 text-xs leading-relaxed whitespace-pre-wrap">${escapeHtml(row.q1)}</td>
+                    <td class="p-3.5 text-slate-600 text-xs leading-relaxed whitespace-pre-wrap">${escapeHtml(row.q2)}</td>
+                    <td class="p-3.5 text-slate-600 text-xs leading-relaxed whitespace-pre-wrap">${escapeHtml(row.q3)}</td>
+                    <td class="p-3.5 text-slate-600 text-xs leading-relaxed whitespace-pre-wrap">${escapeHtml(row.q4)}</td>
+                </tr>
+            `).join('');
+        }
+
+        // Helper untuk mencegah XSS
+        function escapeHtml(text) {
+            if (!text) return '';
+            return String(text)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Export ke Excel (.xlsx) menggunakan SheetJS
+        function exportToExcel() {
+            const data = getLocalData();
+            if (data.length === 0) {
+                showToast('Tidak ada data untuk diexport.', true);
+                return;
+            }
+
+            // Format data sesuai kolom yang rapi untuk Excel
+            const rows = data.map(d => ({
+                'Waktu Pengisian': d.timestamp || '',
+                'Nama Ananda': d.nama || '',
+                'Kelas': d.kelas || '',
+                'Perkembangan Ibadah & Karakter': d.q1 || '',
+                'Materi / Kegiatan Paling Bersemangat': d.q2 || '',
+                'Tantangan Terbesar': d.q3 || '',
+                'Target & Komitmen Semester Berikutnya': d.q4 || ''
+            }));
+
+            // Buat worksheet dan atur lebar kolom
+            const worksheet = XLSX.utils.json_to_sheet(rows);
+            worksheet['!cols'] = [
+                { wch: 20 }, // Waktu Pengisian
+                { wch: 25 }, // Nama Ananda
+                { wch: 10 }, // Kelas
+                { wch: 40 }, // Ibadah & Karakter
+                { wch: 40 }, // Materi Favorit
+                { wch: 40 }, // Tantangan
+                { wch: 40 }  // Target & Komitmen
+            ];
+
+            // Buat workbook dan unduh file .xlsx
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, 'Refleksi Pembelajaran');
+            XLSX.writeFile(workbook, 'Refleksi_Pembelajaran_SBA03_2026.xlsx');
+
+            showToast('File Excel (.xlsx) berhasil diunduh!');
+        }
+
+        function clearLocalData() {
+            // Hapus langsung tanpa confirm() agar aman di iframe
+            localStorage.removeItem(STORAGE_DATA_KEY);
+            renderAdminTable();
+            showToast('Data lokal telah dibersihkan.');
+        }
+
+        // Inisialisasi saat halaman dimuat
+        window.onload = function() {
+            updateSyncHint();
+        };
+    </script>
+</body>
+</html>
